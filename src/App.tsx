@@ -23,6 +23,7 @@ import { ModelComparisonView } from './components/ModelComparisonView';
 import { CloudAndApiKeyModal } from './components/CloudAndApiKeyModal';
 import { ImportSyllabusModal } from './components/ImportSyllabusModal';
 import { SyllabusCoverSetupView } from './components/SyllabusCoverSetupView';
+import { ProjectDocumentationModal } from './components/ProjectDocumentationModal';
 import { validarCoherenciaHorasYCreditos } from './utils/hoursAndCredits';
 import { Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -47,6 +48,7 @@ export default function App() {
   // Modales
   const [isCloudModalOpen, setIsCloudModalOpen] = useState(false);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+  const [isDocsModalOpen, setIsDocsModalOpen] = useState(false);
 
   // Notificaciones flotantes
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'info' | 'error' } | null>(null);
@@ -627,6 +629,7 @@ Devuelve un JSON estrictamente estructurado:
         onResetToUSMP={handleResetToUSMP}
         onOpenImportModal={() => setIsImportModalOpen(true)}
         onOpenApiModal={() => setIsCloudModalOpen(true)}
+        onOpenDocsModal={() => setIsDocsModalOpen(true)}
         onPrint={handlePrint}
         horasCoherentes={validacionHoras.esCoherente}
       />
@@ -734,6 +737,12 @@ Devuelve un JSON estrictamente estructurado:
           showToast('Sílabo cargado exitosamente.');
         }}
         onParseRawTextWithAI={handleParseRawTextWithAI}
+      />
+
+      {/* Project Documentation & Status Modal */}
+      <ProjectDocumentationModal
+        isOpen={isDocsModalOpen}
+        onClose={() => setIsDocsModalOpen(false)}
       />
     </div>
   );

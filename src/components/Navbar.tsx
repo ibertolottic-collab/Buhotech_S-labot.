@@ -11,6 +11,7 @@ import {
   Sliders,
   CheckCircle2,
   AlertTriangle,
+  BookOpen,
 } from 'lucide-react';
 import { SilaboData } from '../types';
 
@@ -21,6 +22,7 @@ interface NavbarProps {
   onResetToUSMP: () => void;
   onOpenImportModal: () => void;
   onOpenApiModal: () => void;
+  onOpenDocsModal?: () => void;
   onPrint: () => void;
   horasCoherentes: boolean;
 }
@@ -32,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onResetToUSMP,
   onOpenImportModal,
   onOpenApiModal,
+  onOpenDocsModal,
   onPrint,
   horasCoherentes,
 }) => {
@@ -165,8 +168,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <button
+              onClick={onOpenDocsModal}
+              title="Ver Documentación Técnica y Estado del Proyecto"
+              className="p-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <BookOpen className="w-4 h-4 text-rose-700" />
+              <span className="hidden sm:inline">Docs & Estado</span>
+            </button>
+
+            <button
               onClick={onPrint}
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg flex items-center gap-2 shadow-xs transition-colors"
+              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>Imprimir / PDF</span>
